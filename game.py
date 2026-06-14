@@ -46,7 +46,7 @@ def main():
         if winner is not None:
             print(f'Победитель раунда: {winner}\n')
         else:
-            print('Результат раунда: нечья\n')
+            print('Результат раунда: ничья\n')
 
 
 if __name__ == '__main__':
