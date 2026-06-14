@@ -1,3 +1,4 @@
+import json
 import random
 
 
@@ -27,8 +28,30 @@ def determine_winner(user_move, pc_move):
     return winner
 
 
-def main():
+class ScoreBoard:
+    def __init__(self):
+        self.user_score = 0
+        self.pc_score = 0
 
+    def update(self, winner):
+        if winner == 'пользователь':
+            self.user_score += 1
+        elif winner == 'компьютер':
+            self.pc_score += 1
+
+    def show(self):
+        return f'Счет пользователь:компьютер {self.user_score}:{self.pc_score}'
+
+    def save(self):
+        result = dict()
+        result['user_score'] = self.user_score
+        result['pc_score'] = self.pc_score
+        with open('scores.json', 'w') as f:
+            json.dump(result, f, indent=4)
+
+
+def main():
+    scores = ScoreBoard()
     while True:
         while True:
             try:
@@ -38,15 +61,18 @@ def main():
             else:
                 break
         if user_move == 'выход':
+            scores.save()
             print('Завершение работы')
             break
         pc_move = get_pc_move()
         winner = determine_winner(user_move, pc_move)
         print(f'Ход компьютера: {pc_move}')
+        scores.update(winner)
         if winner is not None:
-            print(f'Победитель раунда: {winner}\n')
+            print(f'Победитель раунда: {winner}')
         else:
-            print('Результат раунда: ничья\n')
+            print('Результат раунда: ничья')
+        print(scores.show())
 
 
 if __name__ == '__main__':
