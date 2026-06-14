@@ -28,9 +28,9 @@ def determine_winner(user_move, pc_move):
 
 
 def main():
-    
-    while(True):
-        while(True):
+
+    while True:
+        while True:
             try:
                 user_move = get_user_move()
             except ValueError as e:
